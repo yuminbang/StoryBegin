@@ -1,90 +1,99 @@
-# 墨语 (StoryBegin)
+# StoryBegin
 
-一个集成了大语言模型能力的现代化小说创作辅助系统，旨在为创作者提供灵感启发、内容续写、情节优化和世界观管理等全方位支持。
+StoryBegin is a modern AI-assisted novel writing platform. It helps writers turn ideas into structured stories by supporting inspiration capture, content drafting, plot refinement, character management, and worldbuilding workflows.
 
-## 🌟 项目亮点 (Features)
-- **智能续写与灵感启发**：基于大语言模型，提供多维度的小说创作辅助。
-- **世界观与角色管理**：完整的设定结构，帮助作者管理复杂的故事背景与人物关系。
-- **现代化技术栈**：
-  - **后端**: FastAPI, SQLAlchemy, Pydantic (Python)
-  - **前端**: React, React Router, Axios, Vite (JavaScript)
-  - **数据库**: SQLite (开发环境), 可无缝扩展至 PostgreSQL
-- **自动化测试**：完善的测试覆盖，保障核心功能（如小说管理、认证流）的稳定性。
+## Features
+- **AI-assisted writing**: Generate, continue, and refine story content with large language models.
+- **Worldbuilding and character management**: Organize complex settings, relationships, character profiles, and narrative context.
+- **Structured writing workflow**: Manage novels, volumes, outlines, chapters, materials, techniques, and creative chains in one place.
+- **Modern full-stack architecture**:
+  - **Backend**: FastAPI, SQLAlchemy, Pydantic, Python
+  - **Frontend**: React, React Router, Axios, Vite, JavaScript
+  - **Database**: SQLite for local development, with room to extend to PostgreSQL or other production databases
+- **Automated tests**: Backend tests cover core services such as authentication, novel management, workflow orchestration, and writing utilities.
 
-## 📂 项目结构
+## Project Structure
 
 ```text
 StoryBegin/
-├── backend/              # FastAPI后端
-│   ├── main.py          # 后端入口文件
-│   ├── requirements.txt # 后端依赖
-│   └── app/             # 后端应用包 (包含 routes, models, schemas, services 等)
-├── frontend/            # React前端
-│   ├── package.json     # 前端依赖
-│   ├── vite.config.js   # Vite配置
-│   └── src/             # 前端源码 (包含 components, pages, hooks, services 等)
-└── README.md            # 项目说明
+├── backend/              # FastAPI backend
+│   ├── main.py           # Backend entry point
+│   ├── requirements.txt  # Python dependencies
+│   └── app/              # Application package: routes, models, schemas, services, and core modules
+├── frontend/             # React frontend
+│   ├── package.json      # Frontend dependencies and scripts
+│   ├── vite.config.js    # Vite configuration
+│   └── src/              # Frontend source code
+├── mcp/                  # MCP integration package
+└── README.md             # Project documentation
 ```
 
-## 🚀 快速开始
+## Quick Start
 
-### 0. 配置环境变量
+### 0. Configure Environment Variables
 
-后端启动前建议复制示例配置并修改必要参数：
+Before starting the backend, copy the example environment file and update the required values:
 
 ```bash
 cp backend/.env.example backend/.env
 ```
 
-请至少修改 `OPENAI_API_KEY` 和 `STORYBEGIN_ADMIN_PASSWORD`，不要把真实 `.env` 文件提交到 GitHub。
+At minimum, update `OPENAI_API_KEY` and `STORYBEGIN_ADMIN_PASSWORD`. Never commit real `.env` files to GitHub.
 
-### 1. 使用 Docker 启动（推荐）
+### 1. Run with Docker
 
-这是最简单的方式，无需配置复杂的环境。
+Docker is the recommended way to run the project locally.
 
-**前置条件**：
-- 安装 [Docker](https://www.docker.com/get-started)
-- 安装 Docker Compose
+**Prerequisites**:
+- Install [Docker](https://www.docker.com/get-started)
+- Install Docker Compose
 
-**启动命令**：
-在项目根目录下运行：
+Run the following command from the project root:
+
 ```bash
 docker-compose up -d --build
 ```
 
-**访问服务**：
-- 前端页面：http://localhost
-- 后端 API 文档：http://localhost:8000/docs
+Services:
+- Frontend: http://localhost
+- Backend API docs: http://localhost:8000/docs
 
-**常用运维命令**：
+Common commands:
+
 ```bash
-# 查看所有服务日志
+# View logs for all services
 docker-compose logs -f
 
-# 停止服务
+# Stop services
 docker-compose down
 ```
 
-### 2. 手动启动（开发模式）
+### 2. Run Manually for Development
 
-#### 后端 (FastAPI)
+#### Backend
+
 ```bash
 cd backend
 pip install -r requirements.txt
 uvicorn main:app --reload
 ```
-服务器将在 http://localhost:8000 运行
 
-#### 前端 (React)
+The backend runs at http://localhost:8000.
+
+#### Frontend
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-开发服务器将在 http://localhost:3000 运行
 
-## 🧪 自动化测试
-本项目包含完整的后端自动化测试套件。建议在独立的虚拟环境中运行：
+The frontend development server runs at http://localhost:3000.
+
+## Testing
+
+The project includes backend automated tests. Run them in an isolated virtual environment:
+
 ```bash
 python3 -m venv venv
 source venv/bin/activate
@@ -92,7 +101,17 @@ pip install -r backend/requirements.txt
 pip install pytest pytest-asyncio httpx
 pytest backend/tests -v
 ```
-相关文档：[测试方案](TEST_PLAN.md) | [测试用例](TEST_CASES.md) | [测试报告](TEST_REPORT.md)
 
-## 📄 许可证 (License)
-MIT License
+Related documents:
+- [Test Plan](TEST_PLAN.md)
+- [Test Cases](TEST_CASES.md)
+- [Test Report](TEST_REPORT.md)
+
+## Security Notes
+- Do not commit `.env` files, private keys, database files, generated uploads, or local build artifacts.
+- Configure administrator bootstrap credentials through `STORYBEGIN_ADMIN_USERNAME` and `STORYBEGIN_ADMIN_PASSWORD`.
+- MCP test scripts read credentials from environment variables instead of hardcoded values.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
