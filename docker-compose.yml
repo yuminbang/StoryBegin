@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=mysql+pymysql://storybegin:storybegin_password@db/storybegin
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL}
+      - MODEL_NAME=${MODEL_NAME}
+      - TEMPERATURE=${TEMPERATURE}
+      - TOP_P=${TOP_P}
+      - SYSTEM_PROMPT=${SYSTEM_PROMPT}
+    depends_on:
+      - db
+    volumes:
+      - ./backend/static:/app/static
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+  db:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: storybegin
+      MYSQL_USER: storybegin
+      MYSQL_PASSWORD: storybegin_password
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:

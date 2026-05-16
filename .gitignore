@@ -1,0 +1,58 @@
+# General
+.DS_Store
+.idea/
+.vscode/
+.claude/
+*.log
+.env
+.env.*
+!.env.example
+.pytest_cache/
+__pycache__/
+
+# Backend - Python
+backend/__pycache__/
+*.py[cod]
+*$py.class
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/venv/
+backend/.venv/
+backend/.pytest_cache/
+backend/static/uploads/*
+!backend/static/uploads/.gitkeep
+backend/data/
+backend/keys/
+
+# Frontend - Node
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.env
+frontend/.env.local
+frontend/.env.*
+frontend/.env.*.local
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+frontend/.eslintcache
+
+# MCP
+mcp/node_modules/
+mcp/dist/
+
+# Build outputs - do not track large build files
+backend/build/
+backend/dist/
+frontend/dist_electron/
+*.db
+venv/
+.venv/
+
+# Local/runtime artifacts
+keys/
+static/uploads/*
+test-results/
+.playwright-cli/
